@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Summarizer</title>
+</head>
+<body>
+    <h1>Abstractive Text Summarizer</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="text" rows="10" cols="80" placeholder="Paste your text here...">{{ original_text }}</textarea>
+        <br>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if summary %}
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+    {% endif %}
+</body>
+</html>
